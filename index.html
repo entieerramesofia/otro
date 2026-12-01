@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Chip Káan · Guía del universo de Pixán</title>
     <link rel="stylesheet" href="css/style.css?v=kaan-signals">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="preload" href="img/chip/model/chip.mtl" as="fetch" crossorigin>
+    <link rel="preload" href="img/chip/model/chip.obj" as="fetch" crossorigin>
+    <link rel="preload" href="img/chip/textures/Material.001-color.jpeg" as="image">
+    <script type="importmap">
+      {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js"}}
+    </script>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/loaders/MTLLoader.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/loaders/OBJLoader.js" crossorigin>
+    <link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/controls/OrbitControls.js" crossorigin>
   </head>
   <body>
     <main class="shell">
@@ -76,10 +87,10 @@
                 <div><span>Nombre</span> · Káan</div>
                 <div><span>Empresa</span> · Pixán</div>
                 <div><span>Conexión</span> · cerebro y retina</div>
-                <div><span>Implante</span> · procedimiento especializado</div>
+                <div><span>Implante</span> · procedimiento individal y especializado </div>
                 <div><span>Aprendizaje</span> · tarda años</div>
                 <div><span>Uso</span> · una vez por persona</div>
-                <div class="signal">Sin avatar preparado, no hay transferencia al morir.</div>
+                <div class="signal">Sin avatar preparado, no hay transferencia de memorias al morir.</div>
               </div>
               <div class="panel chip-panel">
                 <div class="title">Modelo 3D · Káan <span class="frequency">CHIP</span></div>
@@ -204,6 +215,6 @@
       </div>
     </div>
     <script src="js/script.js?v=kaan-signals" defer></script>
-    <script type="module" src="js/chip-viewer.js?v=1"></script>
+    <script type="module" src="js/chip-viewer.js?v=2"></script>
   </body>
 </html>

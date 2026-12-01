@@ -1,7 +1,7 @@
 # Apple ModelI/O MTL File: chip.mtl
 
 newmtl Material.001
-	map_Kd ../textures/Material.001-color.png
+	map_Kd ../textures/Material.001-color.jpeg
 	Kd 1 1 1
 	Ka 0 0 0
 	Ks 0

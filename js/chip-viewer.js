@@ -13,7 +13,7 @@ const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.25;
+renderer.toneMappingExposure = 8.25;
 container.appendChild(renderer.domElement);
 
 scene.add(new THREE.HemisphereLight(0xffefaa, 0x25200b, 2.1));
@@ -46,34 +46,43 @@ resizeViewer();
 const modelPath = new URL('../img/chip/model/', import.meta.url).href;
 const materialLoader = new MTLLoader();
 materialLoader.setPath(modelPath);
-materialLoader.load('chip.mtl', (materials) => {
-  materials.preload();
+const materialsPromise = new Promise((resolve, reject) => {
+  materialLoader.load('chip.mtl', (materials) => {
+    materials.preload();
+    resolve(materials);
+  }, undefined, reject);
+});
+const modelPromise = fetch(new URL('chip.obj', modelPath)).then((response) => {
+  if (!response.ok) throw new Error(`No se pudo descargar el modelo (${response.status}).`);
+  return response.text();
+});
+
+Promise.all([materialsPromise, modelPromise]).then(([materials, source]) => {
   const objectLoader = new OBJLoader();
   objectLoader.setMaterials(materials);
-  objectLoader.setPath(modelPath);
-  objectLoader.load('chip.obj', (model) => {
-    const bounds = new THREE.Box3().setFromObject(model);
-    const center = bounds.getCenter(new THREE.Vector3());
-    const size = bounds.getSize(new THREE.Vector3());
-    const largestSide = Math.max(size.x, size.y, size.z);
-    model.position.sub(center);
-    model.scale.setScalar(2.15 / largestSide);
-    model.traverse((part) => {
-      if (part.isMesh) {
-        part.material.side = THREE.DoubleSide;
-        part.material.needsUpdate = true;
-      }
-    });
-    scene.add(model);
-    camera.position.set(0, 4.8, 0.2);
-    camera.lookAt(0, 0, 0);
-    controls.target.set(0, 0, 0);
-    controls.update();
-    loadingMessage.remove();
-  }, undefined, showLoadError);
-}, undefined, showLoadError);
+  const model = objectLoader.parse(source);
+  const bounds = new THREE.Box3().setFromObject(model);
+  const center = bounds.getCenter(new THREE.Vector3());
+  const size = bounds.getSize(new THREE.Vector3());
+  const largestSide = Math.max(size.x, size.y, size.z);
+  model.position.sub(center);
+  model.scale.setScalar(2.15 / largestSide);
+  model.traverse((part) => {
+    if (part.isMesh) {
+      part.material.side = THREE.DoubleSide;
+      part.material.needsUpdate = true;
+    }
+  });
+  scene.add(model);
+  camera.position.set(0, 4.8, 0.2);
+  camera.lookAt(0, 0, 0);
+  controls.target.set(0, 0, 0);
+  controls.update();
+  loadingMessage.remove();
+}).catch(showLoadError);
 
-function showLoadError() {
+function showLoadError(error) {
+  console.error('No se pudo cargar el modelo 3D del Káan.', error);
   loadingMessage.textContent = 'No se pudo cargar el modelo 3D.';
 }
 
