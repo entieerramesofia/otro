@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Chip Káan · Guía del universo de Pixán</title>
-    <link rel="stylesheet" href="css/style.css?v=memorias-2">
+    <link rel="stylesheet" href="css/style.css?v=kaan-signals">
   </head>
   <body>
     <main class="shell">
@@ -22,7 +22,7 @@
                 <span>NEURONAS (ESTIM.)</span><b>≈ 86 mil millones</b>
               </div>
               <div>
-                <span>UBICACIÓN</span><b>Dentro del cráneo</b>
+                <span>UBICACIÓN</span><b>CEREBELO</b>
               </div>
               <div>
                 <span>PROTECCIÓN</span><b>Cráneo y meninges</b>
@@ -54,40 +54,39 @@
                   Interfaz visual <span class="frequency">RETINA</span>
                 </div>
                 <p>Proyecta contenido digital directamente en la visión del usuario.</p>
-                <div class="blocks" aria-hidden="true"></div>
+                <div class="blocks level-control" role="slider" tabindex="0" aria-label="Nivel de interfaz visual" aria-valuemin="0" aria-valuemax="100" aria-valuenow="35" data-level="35">
+                  <span class="level-fill" aria-hidden="true"></span>
+                  <span class="level-readout" aria-hidden="true">35%</span>
+                </div>
               </div>
               <div class="panel scanbox">
                 <div class="title">
                   Registro personal <span class="frequency">MEMORIA</span>
                 </div>
                 <p>La empresa recopila recuerdos y experiencias a través del chip.</p>
-                <div class="wave" aria-hidden="true"></div>
+                <div class="wave level-control" role="slider" tabindex="0" aria-label="Nivel de registro personal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" data-level="62">
+                  <span class="level-fill" aria-hidden="true"></span>
+                  <span class="level-readout" aria-hidden="true">62%</span>
+                </div>
               </div>
             </div>
-            <div class="panel parts-list">
-              <div class="title">
-                Ficha del dispositivo
+            <div class="device-column">
+              <div class="panel parts-list">
+                <div class="title">Ficha del dispositivo</div>
+                <div><span>Nombre</span> · Káan</div>
+                <div><span>Empresa</span> · Pixán</div>
+                <div><span>Conexión</span> · cerebro y retina</div>
+                <div><span>Implante</span> · procedimiento especializado</div>
+                <div><span>Aprendizaje</span> · tarda años</div>
+                <div><span>Uso</span> · una vez por persona</div>
+                <div class="signal">Sin avatar preparado, no hay transferencia al morir.</div>
               </div>
-              <div>
-                <span>Nombre</span> · Káan
-              </div>
-              <div>
-                <span>Empresa</span> · Pixán
-              </div>
-              <div>
-                <span>Conexión</span> · cerebro y retina
-              </div>
-              <div>
-                <span>Implante</span> · procedimiento especializado
-              </div>
-              <div>
-                <span>Aprendizaje</span> · tarda años
-              </div>
-              <div>
-                <span>Uso</span> · una vez por persona
-              </div>
-              <div class="signal">
-                Sin avatar preparado, no hay transferencia al morir.
+              <div class="panel chip-panel">
+                <div class="title">Modelo 3D · Káan <span class="frequency">CHIP</span></div>
+                <div id="chip-viewer" role="img" aria-label="Modelo tridimensional del chip Káan">
+                  <p class="chip-loading">Cargando modelo del chip…</p>
+                </div>
+                <p class="chip-hint">Arrastra para girar · rueda para acercar</p>
               </div>
             </div>
           </div>
@@ -174,6 +173,20 @@
             <div class="statusline">
               <span><i class="led"></i>GUÍA DEL KÁAN</span><span>DATOS DEL CUENTO</span>
             </div>
+            <div class="signal-dashboard" aria-label="Niveles interactivos del Káan">
+              <div class="signal-row">
+                <div class="signal-label"><span>SINCRONÍA</span><span class="signal-value">42%</span></div>
+                <div class="signal-slider" role="slider" tabindex="0" aria-label="Nivel de sincronía" aria-valuemin="0" aria-valuemax="100" aria-valuenow="42" data-level="42"><span></span></div>
+              </div>
+              <div class="signal-row">
+                <div class="signal-label"><span>MEMORIA</span><span class="signal-value">68%</span></div>
+                <div class="signal-slider" role="slider" tabindex="0" aria-label="Nivel de memoria" aria-valuemin="0" aria-valuemax="100" aria-valuenow="68" data-level="68"><span></span></div>
+              </div>
+              <div class="signal-row">
+                <div class="signal-label"><span>SEÑAL</span><span class="signal-value">25%</span></div>
+                <div class="signal-slider" role="slider" tabindex="0" aria-label="Nivel de señal" aria-valuemin="0" aria-valuemax="100" aria-valuenow="25" data-level="25"><span></span></div>
+              </div>
+            </div>
           </div>
         </section>
       </div>
@@ -190,6 +203,7 @@
         </div>
       </div>
     </div>
-    <script src="js/script.js?v=memorias-2" defer></script>
+    <script src="js/script.js?v=kaan-signals" defer></script>
+    <script type="module" src="js/chip-viewer.js?v=1"></script>
   </body>
 </html>

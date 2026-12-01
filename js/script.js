@@ -15,6 +15,77 @@ brainVisual.addEventListener('pointerleave', () => {
   brainVisual.classList.remove('is-active');
 });
 
+document.querySelectorAll('.level-control').forEach((control) => {
+  const readout = control.querySelector('.level-readout');
+
+  function setLevel(value) {
+    const level = Math.max(0, Math.min(100, Math.round(value)));
+    control.dataset.level = level;
+    control.setAttribute('aria-valuenow', level);
+    control.style.setProperty('--level', `${level}%`);
+    readout.textContent = `${level}%`;
+  }
+
+  function setLevelFromPointer(event) {
+    const bounds = control.getBoundingClientRect();
+    const level = ((bounds.bottom - event.clientY) / bounds.height) * 100;
+    setLevel(level);
+  }
+
+  setLevel(control.dataset.level);
+  control.addEventListener('pointermove', setLevelFromPointer);
+  control.addEventListener('pointerdown', (event) => {
+    control.focus();
+    control.setPointerCapture(event.pointerId);
+    setLevelFromPointer(event);
+  });
+  control.addEventListener('keydown', (event) => {
+    let level = Number(control.dataset.level);
+    if (event.key === 'ArrowUp' || event.key === 'ArrowRight') level += 5;
+    else if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') level -= 5;
+    else if (event.key === 'Home') level = 0;
+    else if (event.key === 'End') level = 100;
+    else return;
+    event.preventDefault();
+    setLevel(level);
+  });
+});
+
+document.querySelectorAll('.signal-slider').forEach((slider) => {
+  const valueLabel = slider.parentElement.querySelector('.signal-value');
+
+  function setLevel(value) {
+    const level = Math.max(0, Math.min(100, Math.round(value)));
+    slider.dataset.level = level;
+    slider.setAttribute('aria-valuenow', level);
+    slider.style.setProperty('--level', `${level}%`);
+    valueLabel.textContent = `${level}%`;
+  }
+
+  function setLevelFromPointer(event) {
+    const bounds = slider.getBoundingClientRect();
+    setLevel(((event.clientX - bounds.left) / bounds.width) * 100);
+  }
+
+  setLevel(slider.dataset.level);
+  slider.addEventListener('pointermove', setLevelFromPointer);
+  slider.addEventListener('pointerdown', (event) => {
+    slider.focus();
+    slider.setPointerCapture(event.pointerId);
+    setLevelFromPointer(event);
+  });
+  slider.addEventListener('keydown', (event) => {
+    let level = Number(slider.dataset.level);
+    if (event.key === 'ArrowUp' || event.key === 'ArrowRight') level += 5;
+    else if (event.key === 'ArrowDown' || event.key === 'ArrowLeft') level -= 5;
+    else if (event.key === 'Home') level = 0;
+    else if (event.key === 'End') level = 100;
+    else return;
+    event.preventDefault();
+    setLevel(level);
+  });
+});
+
 connectButton.addEventListener('click', () => {
   const isExploring = connectButton.textContent === 'EXPLORAR';
   const status = document.querySelector('.statusline span');

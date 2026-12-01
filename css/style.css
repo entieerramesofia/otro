@@ -213,7 +213,9 @@ button:hover,button.active {
   height:43px;
   margin-top:5px;
   background:repeating-linear-gradient(90deg,transparent 0 8px,#695b0c 8px 10px),repeating-linear-gradient(0deg,#292407 0 9px,#050503 9px 11px);
-  border:1px solid var(--dim)
+  border:1px solid var(--dim);
+  position:relative;
+  overflow:hidden
 }
 .wave {
   height:43px;
@@ -229,6 +231,43 @@ button:hover,button.active {
   inset:10px 0;
   background:linear-gradient(150deg,transparent 0 5%,#e5c51b 5.5% 6%,transparent 6.5% 13%,#e5c51b 13.5% 14%,transparent 14.5% 19%,#e5c51b 19.5% 20%,transparent 20.5% 29%,#e5c51b 29.5% 30%,transparent 30.5% 38%,#e5c51b 38.5% 39%,transparent 39.5% 48%,#e5c51b 48.5% 49%,transparent 49.5% 59%,#e5c51b 59.5% 60%,transparent 60.5% 71%,#e5c51b 71.5% 72%,transparent 72.5% 83%,#e5c51b 83.5% 84%,transparent 84.5%)
 }
+.level-control {
+  cursor:ns-resize;
+  touch-action:none
+}
+.level-control:focus-visible {
+  outline:2px solid #fff2a0;
+  outline-offset:2px
+}
+.level-fill {
+  position:absolute;
+  z-index:1;
+  right:0;
+  bottom:0;
+  left:0;
+  height:var(--level,50%);
+  border-top:1px solid var(--gold);
+  background:linear-gradient(0deg,rgba(245,213,26,.5),rgba(245,213,26,.08));
+  transition:height .12s ease-out;
+  pointer-events:none
+}
+.level-readout {
+  position:absolute;
+  z-index:2;
+  top:2px;
+  right:4px;
+  color:var(--gold);
+  font-size:8px;
+  line-height:1;
+  text-shadow:0 1px 2px #050503;
+  pointer-events:none
+}
+.device-column {
+  display:grid;
+  gap:14px;
+  align-content:start;
+  min-width:0
+}
 .parts-list {
   padding:5px;
   font-size:10px;
@@ -241,6 +280,38 @@ button:hover,button.active {
   margin-top:20px;
   text-align:right;
   font-size:9px
+}
+.chip-panel {
+  padding:5px
+}
+#chip-viewer {
+  position:relative;
+  height:190px;
+  margin-top:5px;
+  overflow:hidden;
+  border:1px solid var(--dim);
+  background:radial-gradient(ellipse at center,#292407 0,#080804 58%,#050503 100%);
+  touch-action:none
+}
+#chip-viewer canvas {
+  display:block;
+  width:100%;
+  height:100%
+}
+.chip-loading,
+.chip-hint {
+  margin:0;
+  font-size:9px;
+  text-align:center
+}
+.chip-loading {
+  position:absolute;
+  inset:50% 8px auto;
+  transform:translateY(-50%)
+}
+.chip-hint {
+  padding:5px 0 1px;
+  color:#d6bb16
 }
 .right {
   grid-template-rows:auto auto 1fr
@@ -366,6 +437,46 @@ button:hover,button.active {
   padding-top:7px;
   margin-top:8px;
   font-size:9px
+}
+.signal-dashboard {
+  display:grid;
+  gap:7px;
+  margin-top:10px;
+  padding-top:8px;
+  border-top:1px solid #695b0c
+}
+.signal-row {
+  display:grid;
+  gap:3px
+}
+.signal-label {
+  display:flex;
+  justify-content:space-between;
+  font-size:8px;
+  letter-spacing:.1em
+}
+.signal-value {
+  color:#fff0a0
+}
+.signal-slider {
+  height:10px;
+  padding:1px;
+  border:1px solid var(--dim);
+  background:repeating-linear-gradient(90deg,#111108 0 7px,#282208 7px 9px);
+  cursor:ew-resize;
+  touch-action:none
+}
+.signal-slider:focus-visible {
+  outline:2px solid #fff2a0;
+  outline-offset:2px
+}
+.signal-slider span {
+  display:block;
+  width:var(--level,50%);
+  height:100%;
+  background:linear-gradient(90deg,#8a7410,var(--gold));
+  box-shadow:0 0 6px #f5d51a55;
+  pointer-events:none
 }
 .led {
   display:inline-block;
