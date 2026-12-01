@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Chip Káan · Guía del universo de Pixán</title>
-    <link rel="stylesheet" href="css/style.css?v=20261201-3">
+    <link rel="stylesheet" href="css/style.css?v=memorias-2">
   </head>
   <body>
     <main class="shell">
@@ -150,7 +150,7 @@
               </div>
             </div>
             <div class="download">
-              PRIVACIDAD: Ixán recopila datos personales y los comercializa en este mundo ficticio.
+              PRIVACIDAD: Pixán recopila datos personales y los comercializa en este mundo ficticio.
             </div>
           </div>
           <div class="panel search">
@@ -178,16 +178,18 @@
         </section>
       </div>
     </main>
-    <dialog class="image-viewer" id="image-viewer" aria-labelledby="viewer-caption">
-      <button class="viewer-close" type="button" aria-label="Cerrar imagen">×</button>
-      <img id="viewer-image" src="" alt="">
-      <p id="viewer-caption"></p>
-      <div class="viewer-controls">
-        <button id="memory-previous" type="button" aria-label="Ver imagen anterior">← Anterior</button>
-        <span id="memory-position" aria-live="polite"></span>
-        <button id="memory-next" type="button" aria-label="Ver imagen siguiente">Siguiente →</button>
+    <div class="image-viewer" id="image-viewer" role="dialog" aria-modal="true" aria-labelledby="viewer-caption" hidden>
+      <div class="viewer-content">
+        <button class="viewer-close" type="button" aria-label="Cerrar imagen">×</button>
+        <img id="viewer-image" src="" alt="">
+        <p id="viewer-caption"></p>
+        <div class="viewer-controls">
+          <button id="memory-previous" type="button" aria-label="Ver imagen anterior">← Anterior</button>
+          <span id="memory-position" aria-live="polite"></span>
+          <button id="memory-next" type="button" aria-label="Ver imagen siguiente">Siguiente →</button>
+        </div>
       </div>
-    </dialog>
-    <script src="js/script.js" defer></script>
+    </div>
+    <script src="js/script.js?v=memorias-2" defer></script>
   </body>
 </html>

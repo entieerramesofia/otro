@@ -70,7 +70,9 @@ function openMemory(index) {
   viewerImage.alt = memory.alt;
   viewerCaption.textContent = memory.caption;
   memoryPosition.textContent = `${currentMemory + 1} / ${memories.length}`;
-  imageViewer.showModal();
+  imageViewer.hidden = false;
+  document.body.classList.add('viewer-open');
+  document.querySelector('.viewer-close').focus();
 }
 
 function changeMemory(direction) {
@@ -85,10 +87,21 @@ function changeMemory(direction) {
 document.querySelector('#memory-previous').addEventListener('click', () => changeMemory(-1));
 document.querySelector('#memory-next').addEventListener('click', () => changeMemory(1));
 
-document.querySelector('.viewer-close').addEventListener('click', () => {
-  imageViewer.close();
-});
+function closeMemory() {
+  imageViewer.hidden = true;
+  document.body.classList.remove('viewer-open');
+  document.querySelector('[data-action="memories"]').focus();
+}
+
+document.querySelector('.viewer-close').addEventListener('click', closeMemory);
 
 imageViewer.addEventListener('click', (event) => {
-  if (event.target === imageViewer) imageViewer.close();
+  if (event.target === imageViewer) closeMemory();
+});
+
+document.addEventListener('keydown', (event) => {
+  if (imageViewer.hidden) return;
+  if (event.key === 'Escape') closeMemory();
+  if (event.key === 'ArrowLeft') changeMemory(-1);
+  if (event.key === 'ArrowRight') changeMemory(1);
 });

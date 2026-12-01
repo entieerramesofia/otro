@@ -376,27 +376,39 @@ button:hover,button.active {
   box-shadow:0 0 7px var(--gold);
   margin-right:5px
 }
-.image-viewer {
+.image-viewer[hidden] {
+  display:none
+}
+.image-viewer:not([hidden]) {
   position:fixed;
+  z-index:1000;
+  inset:0;
+  display:grid;
+  place-items:center;
+  padding:3vh 3vw;
+  background:rgba(0,0,0,.9)
+}
+.viewer-open {
+  overflow:hidden
+}
+.viewer-content {
+  position:relative;
   width:min(94vw,1100px);
-  max-width:none;
   max-height:94vh;
+  overflow:auto;
   padding:34px 14px 12px;
   border:2px solid var(--gold);
   background:#050503;
   color:var(--gold)
 }
-.image-viewer::backdrop {
-  background:rgba(0,0,0,.88)
-}
-.image-viewer img {
+.viewer-content img {
   display:block;
   max-width:100%;
   max-height:calc(94vh - 100px);
   margin:auto;
   object-fit:contain
 }
-.image-viewer p {
+.viewer-content p {
   margin:8px 0 0;
   font-size:11px
 }
